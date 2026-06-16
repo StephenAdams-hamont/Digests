@@ -1,8 +1,8 @@
 {% if S_INCLUDE_DIGESTS_CSS %}
-	{# Includes ACP - CSS #}
+	{# Includes UCP - CSS (chemin depuis la racine forum ; ../theme interdit par Twig 3) #}
 	{% if not definition.INCLUDED_DIGESTSCSS %}
-		{% INCLUDECSS '@phpbbservices_digests/../theme/jquery-ui-1.12.1.min.css' %}
-		{% INCLUDECSS '@phpbbservices_digests/../theme/digests.css' %}
+		{% INCLUDECSS 'ext/phpbbservices/digests/styles/all/theme/jquery-ui-1.12.1.min.css' %}
+		{% INCLUDECSS 'ext/phpbbservices/digests/styles/all/theme/digests.css' %}
 		{% DEFINE INCLUDED_DIGESTSCSS = true %}
 	{% endif %}
 {% endif %}
