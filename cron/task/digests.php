@@ -18,6 +18,7 @@ class digests extends \phpbb\cron\task\base
 	protected $config;
 	protected $cpfs;
 	protected $db;
+	protected $digests_last_run;
 	protected $helper;
 	protected $language;
 	protected $phpbb_dispatcher;
@@ -43,6 +44,7 @@ class digests extends \phpbb\cron\task\base
 	private $layout_with_html_tables;	// Layout posts in the email as HTML tables, similar to the phpBB2 digests mod
 	private $list_id;					// Used in determining forum access privileges for a subscriber
 	private $max_posts;					// Maximum number of posts in a digest
+	private $posts_in_digest;			// Posts assembled for current digest run
 	private $path_prefix;				// Appended to paths to find files in the correct location
 	private $read_id;					// Used in determining forum access privileges for a subscriber
 	private $run_mode;					// phpBB (regular) cron, system cron or manual

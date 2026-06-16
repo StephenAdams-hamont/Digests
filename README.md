@@ -1,18 +1,93 @@
 # Digests
-Digests extension for phpBB 3.3
 
-Please note that when deployed the extension will go under ext/phpbbservices/digests. Only the digests tree is shown in GitHub.
+Fork de phpBBServices Digests 3.3.17.  
+Version **3.4.0** : extension **neuve** pour phpBB 3.3.x (cible **3.3.17**), PHP 8.x — maintenance BrassageAmateur.com — Jean-Luc [jean-luc@brassageamateur.com](mailto:jean-luc@brassageamateur.com)
 
-If you are upgrading from the digests modification for phpBB 3.0, first read the FAQ on how to retain your digests subscribers: https://www.phpbb.com/customise/db/extension/digests_extension/faq/2731
+Extension phpBB qui envoie par courriel des résumés quotidiens, hebdomadaires ou mensuels des messages aux abonnés.
 
-Digests no longer requires that a cron job be run hourly, but it's generally a good idea to set up what is known as a "system cron". See https://www.phpbb.com/customise/db/extension/digests_extension/faq/2716.
+## Identité extension
 
-After installation, there are recommended steps for testing digests. See: https://www.phpbb.com/customise/db/extension/digests_extension/faq/2736
+| Élément | Valeur actuelle | Évolution prévue |
+|--------|-----------------|------------------|
+| Chemin | `ext/phpbbservices/digests` | `ext/brassageamateur/digests` (avec BrewRecipes) |
+| Nom Composer | `phpbbservices/digests` | `brassageamateur/digests` |
+| Namespace PHP | `phpbbservices\digests` | à renommer lors du déplacement |
 
-Czech, French, German and Spanish language translations exist. The translation may be out of date. Translations must be placed int the extension's language folder /ext/phpbbservices/digests/language, ex: /ext/phpbbservices/digests/language/fr for French. Thanks to our translators for providing these translations!
+Pour l’instant : **remplacement direct** dans `ext/phpbbservices/digests` (même identifiant ACP `phpbbservices/digests`).
 
-Czech: https://github.com/petr-hendl/phpBBDigests-cs/
-French: https://github.com/bonnaphil/digests-fr
-French: https://github.com/ssl-origin/digests-fr/releases
-German: https://github.com/Praggle/digests/releases
-Spanish: https://github.com/fernandoch777/digests-es
+## Philosophie 3.4.0
+
+- **Pas de chaîne de migrations legacy** (MOD 3.0, releases 3.0.x–3.3.x supprimées).
+- **Une seule migration** : `release_3_4_0` — installation idempotente.
+- Compatible **base vide** ou **extension 3.3.x déjà en place** (colonnes `user_digest_*`, `phpbb_digests_subscribed_forums`, configs `phpbbservices_digests_*` — données existantes conservées).
+- **Hors périmètre 3.4.0** : import automatique depuis l’ancien MOD phpBB 3.0 (`digests_subscriptions`, `digests_subscribed_forums` sans préfixe). Les abonnés devront se réinscrire via l’UCP ; les tables MOD peuvent rester en base ou être supprimées manuellement plus tard.
+
+## Prérequis
+
+- phpBB **3.3.0** à **3.3.x** (testé visé : **3.3.17**)
+- PHP **7.4** à **8.x** (`ext-dom`, `ext-libxml`)
+
+## Schéma créé ou complété à l’activation
+
+### Colonnes `phpbb_users` (22)
+
+Préférences d’abonnement par utilisateur — **les valeurs existantes sont conservées** si les colonnes sont déjà là.
+
+`user_digest_type`, `user_digest_format`, `user_digest_send_hour_gmt`, `user_digest_popular`, etc. (voir `migrations/release_3_4_0.php`).
+
+### Tables
+
+| Table | Rôle |
+|-------|------|
+| `phpbb_digests_subscribed_forums` | Forums inclus par utilisateur |
+| `phpbb_digests_report` | Statistiques d’envoi (optionnel) |
+| `phpbb_digests_report_details` | Détail par utilisateur / envoi |
+
+### Config
+
+Clés `phpbbservices_digests_*` — **seules les clés manquantes** reçoivent une valeur par défaut ; les réglages ACP existants ne sont pas écrasés.
+
+Marqueur de version : `phpbbservices_digests_version = 3.4.0`.
+
+## Données existantes — bloquant ou pas ?
+
+| Donnée | Bloquant pour activer ? | Notes |
+|--------|-------------------------|-------|
+| Colonnes `user_digest_*` déjà en place | **Non** | Complétion des colonnes manquantes seulement |
+| Lignes `phpbb_digests_subscribed_forums` | **Non** | Conservées ; orphelins (user supprimé) purgés à l’install |
+| Configs `phpbbservices_digests_*` | **Non** | Valeurs existantes gardées |
+| Abonnés (`user_digest_type` ≠ `NONE`) | **Non** | Conservés (extension 3.3.x déjà utilisée) |
+| Tables MOD legacy (`digests_subscriptions`, `digests_subscribed_forums` sans préfixe) | **Non** | **Non importées** en 3.4.0 — informatif seulement (audit J/K) |
+| Entrées `phpbb_migrations` legacy | **Oui, souvent** | Classes supprimées → nettoyer (voir SQL ci-dessous) |
+| Extension `phpbb_ext` état incohérent | **Parfois** | Désactiver / supprimer la ligne puis réactiver |
+| Anciennes configs `digests_*` (sans préfixe vendor) | **Non** | Obsolètes ; suppression optionnelle |
+
+### Profils d’installation reconnus
+
+| Profil | Signaux | Comportement 3.4.0 |
+|--------|---------|-------------------|
+| **Neuve** | pas de colonnes / tables Digests | schéma + config par défaut |
+| **Extension 3.3.x** | abonnés dans `phpbb_users`, forums dans `phpbb_digests_subscribed_forums` | idempotent, données conservées |
+| **MOD 3.0 résiduel** | tables sans préfixe avec lignes, tous les users en `NONE` | schéma + config ; **pas d’import MOD** — réabonnement manuel |
+
+Exporte ton schéma + un échantillon des tables ci-dessus : on pourra valider avant prod.
+
+## Installation
+
+1. Copier ce dépôt dans `ext/phpbbservices/digests`
+2. Si ancienne tentative Digests : exécuter `docs/sql/cleanup_legacy_digests.sql` (après backup)
+3. ACP → Maintenance → Purger le cache
+4. ACP → Extensions → **Digests** → Activer
+
+## Origine
+
+Mark D. Hamill (phpBBServices) — base **3.3.17** (2022-09-06).  
+Licence : GPL-2.0-only.
+
+## Cron système
+
+Recommandé : [FAQ phpBB — cron système](https://www.phpbb.com/customise/db/extension/digests_extension/faq/2716)
+
+## Traductions
+
+`language/fr/` inclus. Packs communautaires : voir liens dans l’historique phpBBServices / README upstream.

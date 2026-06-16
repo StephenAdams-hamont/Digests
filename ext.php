@@ -18,25 +18,24 @@ class ext extends \phpbb\extension\base
 	public function is_enableable()
 	{
 		$config = $this->container->get('config');
+		$language = $this->container->get('language');
+		$language->add_lang('common', 'phpbbservices/digests');
 
-		// Only phpBB 3.3 is now supported.
+		if (version_compare(PHP_VERSION, '7.4.0', '<') || version_compare(PHP_VERSION, '9.0.0', '>='))
+		{
+			return [sprintf($language->lang('DIGESTS_INSTALL_PHP_REQUIREMENTS'), PHP_VERSION)];
+		}
+
+		// phpBB 3.3.x (cible 3.3.17).
 		if (
 			phpbb_version_compare($config['version'], '3.3.0', '>=') &&
-			phpbb_version_compare($config['version'], '4.0', '<')
+			phpbb_version_compare($config['version'], '3.4.0', '<')
 		)
 		{
-			// Conditions met to install extension
 			return true;
 		}
-		else
-		{
-			// Import the extension's language file
-			$language = $this->container->get('language');
-			$language->add_lang('common', 'phpbbservices/digests');
 
-			// Return generic message indicating not all install requirements were met.
-			return [$language->lang('DIGESTS_INSTALL_REQUIREMENTS')];
-		}
+		return [$language->lang('DIGESTS_INSTALL_REQUIREMENTS')];
 	}
 
 }
