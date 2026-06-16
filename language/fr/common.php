@@ -52,12 +52,16 @@ $lang = array_merge($lang, array(
 	'DIGESTS_DATE'						=> 'Date',
 	'DIGESTS_DELIMITER'					=> ' ‹ ', // Utilisé pour faciliter l'affichage de la hiérarchie des noms de forum depuis l'index jusqu'en bas. Ne devrait pas changer dans les traductions linguistiques, sauf si un caractère différent est utilisé dans le fil d'Ariane.
 	'DIGESTS_DISABLED_MESSAGE'			=> 'Pour accéder aux options de cette page, accédez au menu « Options de base » puis sélectionnez un type de résumé',
-		'DIGESTS_DISCLAIMER_HTML'			=> '<p><a href="%5$s">Désabonnement en un clic</a></p><p>Vous pouvez aussi modifier ou supprimer votre abonnement aux forums depuis le <a href="%1$sucp.%3$s">Panneau de contrôle de l’utilisateur</a>.</p><p>Si vous avez des questions ou souhaitez nous contacter, veuillez adresser votre courriel à <a href="mailto:%4$s?subject=Digests">l’administrateur du forum %2$s</a>.</p>',
+	'DIGESTS_DISCLAIMER_HTML'			=> '<p><a href="%5$s">Désabonnement en un clic</a></p><p>Vous pouvez aussi modifier ou supprimer votre abonnement aux forums depuis le <a href="%1$sucp.%3$s">Panneau de contrôle de l’utilisateur</a>.</p><p>Si vous avez des questions, <a href="%4$s">envoyez-nous un message privé</a> sur le forum.</p>',
+	'DIGESTS_DISCLAIMER_HTML_NO_CONTACT'	=> '<p><a href="%4$s">Désabonnement en un clic</a></p><p>Vous pouvez aussi modifier ou supprimer votre abonnement aux forums depuis le <a href="%1$sucp.%3$s">Panneau de contrôle de l’utilisateur</a>.</p>',
 	'DIGESTS_DISCLAIMER_TEXT'			=> 'Désabonnement en un clic : %5$s
-	
+
 Vous pouvez aussi modifier ou supprimer votre abonnement aux forums depuis le Panneau de contrôle de l’utilisateur.
-	
-Si vous avez des questions ou souhaitez nous contacter, veuillez adresser votre courriel à l’administrateur du forum : %4$s.',
+
+Si vous avez des questions, contactez-nous via la messagerie privée du forum : %4$s',
+	'DIGESTS_DISCLAIMER_TEXT_NO_CONTACT'	=> 'Désabonnement en un clic : %4$s
+
+Vous pouvez aussi modifier ou supprimer votre abonnement aux forums depuis le Panneau de contrôle de l’utilisateur.',
 	'DIGESTS_EXPLANATION'				=> 'Les résumés récapitulent les messages publiés sur le forum et vous sont envoyés périodiquement par courriel. Ils peuvent être expédiés quotidiennement, hebdomadairement ou mensuellement, à l’heure de votre choix. Vous pouvez sélectionner les forums de votre choix ou, par défaut, demander à recevoir tous les messages des forums auxquels vous avez accès. Vous pouvez annuler votre abonnement à tout moment, simplement en revenant sur cette page. Nombreux sont les utilisateurs qui trouvent ces résumés très utiles. Nous vous encourageons à faire un essai !',
 	'DIGESTS_FILTER_ERROR'				=> 'Le générateur de courriels a été appelé avec un user_digest_filter_type = %s invalide',
 	'DIGESTS_FILTER_FOES'				=> 'Retirer du résumé les messages émis par les membres ignorés',

@@ -213,6 +213,12 @@
 			</dd>
 		</dl>
 		<dl>
+			<dt><label for="phpbbservices_digests_contact_user_id">{{ lang('DIGESTS_CONTACT_USER_ID') ~ lang('COLON') }}</label><br>{{ lang('DIGESTS_CONTACT_USER_ID_EXPLAIN') }}</dt>
+			<dd>
+				<input id="phpbbservices_digests_contact_user_id" name="phpbbservices_digests_contact_user_id" type="number" value="{{ CONTACT_USER_ID }}" min="0">
+			</dd>
+		</dl>
+		<dl>
 			<dt><label for="phpbbservices_digests_rows_per_page">{{ lang('DIGESTS_ROWS_PER_PAGE') ~ lang('COLON') }}</label><br>{{ lang('DIGESTS_ROWS_PER_PAGE_EXPLAIN') }}</dt>
 			<dd>
 				<input id="phpbbservices_digests_rows_per_page" name="phpbbservices_digests_rows_per_page" type="number" value="{{ ROWS_PER_PAGE }}" min="1">

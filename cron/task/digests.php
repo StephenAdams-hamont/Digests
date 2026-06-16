@@ -690,35 +690,35 @@ class digests extends \phpbb\cron\task\base
 					case constants::DIGESTS_TEXT_VALUE:
 						$html_messenger->template('digests_text', '', $this->email_templates_path);
 						$is_html = false;
-						$disclaimer = $this->language->lang('DIGESTS_DISCLAIMER_TEXT', $this->board_url, $this->config['sitename'], $this->phpEx, $this->config['board_contact'], $unsubscribe_link);
+						$disclaimer = $this->digest_disclaimer(false, $unsubscribe_link);
 						$this->layout_with_html_tables = false;
 					break;
 
 					case constants::DIGESTS_PLAIN_VALUE:
 						$html_messenger->template('digests_plain_html', '', $this->email_templates_path);
 						$is_html = true;
-						$disclaimer = $this->language->lang('DIGESTS_DISCLAIMER_HTML', $this->board_url, $this->config['sitename'], $this->phpEx . '?i=-phpbbservices-digests-ucp-main_module&mode=basics', $this->config['board_contact'], $unsubscribe_link);
+						$disclaimer = $this->digest_disclaimer(true, $unsubscribe_link);
 						$this->layout_with_html_tables = false;
 					break;
 
 					case constants::DIGESTS_PLAIN_CLASSIC_VALUE:
 						$html_messenger->template('digests_plain_html', '', $this->email_templates_path);
 						$is_html = true;
-						$disclaimer = $this->language->lang('DIGESTS_DISCLAIMER_HTML', $this->board_url, $this->config['sitename'], $this->phpEx . '?i=-phpbbservices-digests-ucp-main_module&mode=basics', $this->config['board_contact'], $unsubscribe_link);
+						$disclaimer = $this->digest_disclaimer(true, $unsubscribe_link);
 						$this->layout_with_html_tables = true;
 					break;
 
 					case constants::DIGESTS_HTML_VALUE:
 						$html_messenger->template('digests_html', '', $this->email_templates_path);
 						$is_html = true;
-						$disclaimer = $this->language->lang('DIGESTS_DISCLAIMER_HTML', $this->board_url, $this->config['sitename'], $this->phpEx . '?i=-phpbbservices-digests-ucp-main_module&mode=basics', $this->config['board_contact'], $unsubscribe_link);
+						$disclaimer = $this->digest_disclaimer(true, $unsubscribe_link);
 						$this->layout_with_html_tables = false;
 					break;
 
 					case constants::DIGESTS_HTML_CLASSIC_VALUE:
 						$html_messenger->template('digests_html', '', $this->email_templates_path);
 						$is_html = true;
-						$disclaimer = $this->language->lang('DIGESTS_DISCLAIMER_HTML', $this->board_url, $this->config['sitename'], $this->phpEx . '?i=-phpbbservices-digests-ucp-main_module&mode=basics', $this->config['board_contact'], $unsubscribe_link);
+						$disclaimer = $this->digest_disclaimer(true, $unsubscribe_link);
 						$this->layout_with_html_tables = true;
 					break;
 
@@ -2605,6 +2605,78 @@ class digests extends \phpbb\cron\task\base
 			$this->db->sql_freeresult($result);
 		}
 
+	}
+
+	/**
+	 * Pied de page des résumés (désabonnement, UCP, contact MP optionnel).
+	 */
+	private function digest_disclaimer(bool $is_html, string $unsubscribe_link): string
+	{
+		$ucp_suffix = $this->phpEx . '?i=-phpbbservices-digests-ucp-main_module&mode=basics';
+		$contact_link = $this->digest_disclaimer_contact_link($is_html);
+
+		if ($is_html)
+		{
+			if ($contact_link === '')
+			{
+				return $this->language->lang(
+					'DIGESTS_DISCLAIMER_HTML_NO_CONTACT',
+					$this->board_url,
+					$this->config['sitename'],
+					$ucp_suffix,
+					$unsubscribe_link
+				);
+			}
+
+			return $this->language->lang(
+				'DIGESTS_DISCLAIMER_HTML',
+				$this->board_url,
+				$this->config['sitename'],
+				$ucp_suffix,
+				$contact_link,
+				$unsubscribe_link
+			);
+		}
+
+		if ($contact_link === '')
+		{
+			return $this->language->lang(
+				'DIGESTS_DISCLAIMER_TEXT_NO_CONTACT',
+				$this->board_url,
+				$this->config['sitename'],
+				$this->phpEx,
+				$unsubscribe_link
+			);
+		}
+
+		return $this->language->lang(
+			'DIGESTS_DISCLAIMER_TEXT',
+			$this->board_url,
+			$this->config['sitename'],
+			$this->phpEx,
+			$contact_link,
+			$unsubscribe_link
+		);
+	}
+
+	/**
+	 * URL absolue pour contacter l’équipe via MP (hôte = board_url du forum courant).
+	 *
+	 * @param bool $for_html true → &amp; dans la query (attribut href)
+	 */
+	private function digest_disclaimer_contact_link(bool $for_html = true): string
+	{
+		$user_id = isset($this->config['phpbbservices_digests_contact_user_id'])
+			? (int) $this->config['phpbbservices_digests_contact_user_id']
+			: 3;
+		if ($user_id <= 0)
+		{
+			return '';
+		}
+
+		$amp = $for_html ? '&amp;' : '&';
+
+		return $this->board_url . 'ucp.' . $this->phpEx . '?i=pm' . $amp . 'mode=compose' . $amp . 'u=' . $user_id;
 	}
 
 }

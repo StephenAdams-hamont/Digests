@@ -52,12 +52,16 @@ $lang = array_merge($lang, array(
 	'DIGESTS_DATE'						=> 'Date',
 	'DIGESTS_DELIMITER'					=> ' &#8249; ', // Used to help show the hierarchy of forum names from the index on down. Should not change in language translations unless different character is used on breadcrumb menu.
 	'DIGESTS_DISABLED_MESSAGE'			=> 'To enable fields, select Basics and select a digest type',
-	'DIGESTS_DISCLAIMER_HTML'			=> '<p><a href="%5$s">One-click unsubscribe</a></p><p>You can also change or delete your subscription from the board&rsquo;s <a href="%1$sucp.%3$s">User Control Panel</a>.</p><p>If you have questions or feedback on your digests, please send them to the <a href="mailto:%4$s?subject=Digests">%2$s webmaster</a>.</p>',
+	'DIGESTS_DISCLAIMER_HTML'			=> '<p><a href="%5$s">One-click unsubscribe</a></p><p>You can also change or delete your subscription from the board&rsquo;s <a href="%1$sucp.%3$s">User Control Panel</a>.</p><p>If you have questions, <a href="%4$s">send us a private message</a> on the board.</p>',
+	'DIGESTS_DISCLAIMER_HTML_NO_CONTACT'	=> '<p><a href="%4$s">One-click unsubscribe</a></p><p>You can also change or delete your subscription from the board&rsquo;s <a href="%1$sucp.%3$s">User Control Panel</a>.</p>',
 	'DIGESTS_DISCLAIMER_TEXT'			=> 'One-click unsubscribe: %5$s
-	
+
 You can also change or delete your subscription from the board\'s User Control Panel.
-	
-If you have questions or feedback on your digests, please send them to the webmaster: %4$s.',
+
+If you have questions, contact us via private message: %4$s',
+	'DIGESTS_DISCLAIMER_TEXT_NO_CONTACT'	=> 'One-click unsubscribe: %4$s
+
+You can also change or delete your subscription from the board\'s User Control Panel.',
 	'DIGESTS_EXPLANATION'				=> 'Digests are email summaries of posts that are sent to you periodically. Digests can be sent daily, weekly or monthly at an hour of the day you select. You can specify those particular forums for which you want posts or by default you can elect to receive all posts for all forums for which you can read. You can cancel your digest subscription at any time by simply coming back to this page. Most users find digests to be very useful. We encourage you to give them a try!',
 	'DIGESTS_FILTER_ERROR'				=> 'Digests mailer was called with an invalid user_digest_filter_type = %s',
 	'DIGESTS_FILTER_FOES'				=> 'Remove posts from my foes',

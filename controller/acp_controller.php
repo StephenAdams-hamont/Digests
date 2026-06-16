@@ -115,6 +115,9 @@ class acp_controller
 					'EXCLUDE_FORUMS'						=> $this->config['phpbbservices_digests_exclude_forums'],
 					'FROM_EMAIL_ADDRESS'					=> $this->config['phpbbservices_digests_from_email_address'],
 					'FROM_EMAIL_NAME'						=> $this->config['phpbbservices_digests_from_email_name'],
+					'CONTACT_USER_ID'						=> isset($this->config['phpbbservices_digests_contact_user_id'])
+						? (int) $this->config['phpbbservices_digests_contact_user_id']
+						: 3,
 					'INCLUDE_FORUMS'						=> $this->config['phpbbservices_digests_include_forums'],
 					'L_TITLE'								=> $this->language->lang('ACP_DIGESTS_GENERAL_SETTINGS'),
 					'L_TITLE_EXPLAIN'						=> $this->language->lang('ACP_DIGESTS_GENERAL_SETTINGS_EXPLAIN'),
@@ -1140,6 +1143,7 @@ class acp_controller
 				$this->config->set('phpbbservices_digests_notify_on_admin_changes', $this->request->variable('phpbbservices_digests_notify_on_admin_changes', 0));
 				$this->config->set('phpbbservices_digests_registration_field', $this->request->variable('phpbbservices_digests_registration_field', 0));
 				$this->config->set('phpbbservices_digests_reply_to_email_address', $this->request->variable('phpbbservices_digests_reply_to_email_address', ''));
+				$this->config->set('phpbbservices_digests_contact_user_id', max(0, $this->request->variable('phpbbservices_digests_contact_user_id', 3)));
 				$this->config->set('phpbbservices_digests_reporting_days', $this->request->variable('phpbbservices_digests_reporting_days', ''));
 				$this->config->set('phpbbservices_digests_rows_per_page', $this->request->variable('phpbbservices_digests_rows_per_page', 20));
 				$this->config->set('phpbbservices_digests_saluation_fields', $this->request->variable('phpbbservices_digests_saluation_fields', ''));

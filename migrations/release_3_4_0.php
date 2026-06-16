@@ -133,6 +133,7 @@ class release_3_4_0 extends \phpbb\db\migration\migration
 	{
 		$defaults = array(
 			'phpbbservices_digests_block_images'					=> 0,
+			'phpbbservices_digests_contact_user_id'				=> 3,
 			'phpbbservices_digests_cron_task_gc'						=> 60 * 60,
 			'phpbbservices_digests_custom_stylesheet_path'			=> '',
 			'phpbbservices_digests_enable_auto_subscriptions'		=> 0,
