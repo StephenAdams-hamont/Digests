@@ -1,19 +1,57 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
-# https://aka.ms/yaml
+# ==============================================================================
+# Azure Pipeline
+#
+# Purpose:
+#   Synchronize the validated 'main' branch to the public GitHub repository.
+#
+# Repository:
+#   Azure DevOps  -> Source of truth
+#   GitHub        -> Public mirror
+#
+# Author:
+#   BrassageAmateur
+# ==============================================================================
 
+# Trigger only when the main branch changes.
 trigger:
 - main
 
+# Use the latest Ubuntu hosted agent.
 pool:
   vmImage: ubuntu-latest
 
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+# Import shared secrets (GitHub PAT).
+variables:
+- group: GitHub
 
+steps:
+
+# ------------------------------------------------------------------------------
+# Checkout the complete repository history.
+# fetchDepth: 0 is required for tags and future release automation.
+# ------------------------------------------------------------------------------
+- checkout: self
+  fetchDepth: 0
+
+# ------------------------------------------------------------------------------
+# Display diagnostic information.
+# Useful when debugging pipeline executions.
+# ------------------------------------------------------------------------------
 - script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+    echo "Repository : $(Build.Repository.Name)"
+    echo "Branch     : $(Build.SourceBranch)"
+    echo "Commit     : $(Build.SourceVersion)"
+
+    echo ""
+    echo "Git version"
+    git --version
+
+    echo ""
+    echo "Configured remotes"
+    git remote -v
+
+    echo ""
+    echo "Branches"
+    git branch
+
+  displayName: "Repository information"
