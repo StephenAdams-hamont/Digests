@@ -1,7 +1,9 @@
 # Digests
 
-Fork de phpBBServices Digests 3.3.17.  
-Version **3.4.0** : extension **neuve** pour phpBB 3.3.x (cible **3.3.17**), PHP 8.x — maintenance BrassageAmateur.com — Jean-Luc [jean-luc@brassageamateur.com](mailto:jean-luc@brassageamateur.com)
+Cette version est simplement une version **déboguée** par BrassageAmateur de l’extension Digests **officielle** développée par **phpbbservices** — ce n’est **en aucun cas un redéveloppement** de l’extension.
+
+Base : phpBBServices Digests 3.3.17.  
+Version **3.4.0** pour phpBB 3.3.x (cible **3.3.17**), PHP 8.x — maintenance BrassageAmateur.com — Jean-Luc [jean-luc@brassageamateur.com](mailto:jean-luc@brassageamateur.com)
 
 Extension phpBB qui envoie par courriel des résumés quotidiens, hebdomadaires ou mensuels des messages aux abonnés.
 
