@@ -93,3 +93,9 @@ Recommandé : [FAQ phpBB — cron système](https://www.phpbb.com/customise/db/e
 ## Traductions
 
 `language/fr/` inclus. Packs communautaires : voir liens dans l’historique phpBBServices / README upstream.
+
+## Soumission phpBB.com / EPV
+
+- Identifiant Composer / chemin EPV : `phpbbservices/digests` — lancer EPV avec `--dir` sur le **parent** qui contient `phpbbservices/digests/` (pas sur le dossier `digests` seul).
+- Fin de ligne : **UNIX LF** (`.gitattributes` force `eol=lf` pour les sources textuelles).
+- **Ne pas** inclure `docs/sql/` dans le zip phpBB.com (dumps d’audit / schéma dev). Ces fichiers sont `export-ignore` ; un `git archive` les omet déjà. Zip manuel : exclure tout `docs/sql/`.

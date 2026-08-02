@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.php text eol=lf
+*.html text eol=lf
+*.htm text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.xml text eol=lf
+*.sql text eol=lf
+
+# Dev / audit SQL dumps — keep in git, exclude from phpBB.com / archive packages
+docs/sql/** export-ignore
+.DS_Store export-ignore
+docs/.DS_Store export-ignore
+secrets/** export-ignore
