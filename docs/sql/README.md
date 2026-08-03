@@ -1,13 +1,9 @@
-# SQL d’audit / maintenance (hors package phpBB.com)
+# SQL helpers (not in the phpBB.com package)
 
-Ces fichiers restent dans le dépôt Git pour le diagnostic et la maintenance locale.
-Ils sont exclus des archives (`export-ignore` dans `.gitattributes`) et **ne doivent pas** être inclus dans le zip soumis sur phpBB.com / EPV.
+These files stay in the Git repo for board maintenance. They are excluded from archives (`export-ignore` in `.gitattributes`) and **must not** be included in the phpBB.com / EPV zip.
 
-| Fichier | Usage |
-|---------|--------|
-| `audit_digests_before_v340.sql` | Audit pré-migration 3.4.0 |
-| `cleanup_legacy_digests.sql` | Nettoyage migrations / état legacy (après backup) |
-| `phpbb334dev-digeststables.sql` | Dump de schéma de référence (dev) |
-| `digests-audit.txt` | Export d’audit texte |
+| File | Purpose |
+|------|---------|
+| `cleanup_legacy_digests.sql` | Clean legacy Digests migrations / inconsistent state before enable (after backup) |
 
-Pour une install depuis le clone Git, `cleanup_legacy_digests.sql` peut être exécuté manuellement si besoin (voir README racine).
+See the root README for when to run it.

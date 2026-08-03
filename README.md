@@ -1,101 +1,103 @@
 # Digests
 
-Cette version est simplement une version **déboguée** par BrassageAmateur de l’extension Digests **officielle** développée par **phpbbservices** — ce n’est **en aucun cas un redéveloppement** de l’extension.
+This release is a **debugged** maintenance fork by BrassageAmateur of the **official** Digests extension by **phpbbservices** — it is **not** a rewrite.
 
-Base : phpBBServices Digests 3.3.17.  
-Version **3.4.0** pour phpBB 3.3.x (cible **3.3.17**), PHP 8.x — maintenance BrassageAmateur.com — Jean-Luc [jean-luc@brassageamateur.com](mailto:jean-luc@brassageamateur.com)
+Based on phpBBServices Digests 3.3.17.  
+Version **3.4.0** for phpBB 3.3.x (target **3.3.17**), PHP 8.x — maintained by BrassageAmateur.com — Jean-Luc
 
-Extension phpBB qui envoie par courriel des résumés quotidiens, hebdomadaires ou mensuels des messages aux abonnés.
+phpBB extension that emails daily, weekly, or monthly digests of posts to subscribers.
 
-## Identité extension
+## Extension identity
 
-| Élément | Valeur actuelle | Évolution prévue |
-|--------|-----------------|------------------|
-| Chemin | `ext/phpbbservices/digests` | `ext/brassageamateur/digests` (avec BrewRecipes) |
-| Nom Composer | `phpbbservices/digests` | `brassageamateur/digests` |
-| Namespace PHP | `phpbbservices\digests` | à renommer lors du déplacement |
+| Item | Value |
+|------|--------|
+| Path | `ext/phpbbservices/digests` |
+| Composer name | `phpbbservices/digests` |
+| PHP namespace | `phpbbservices\digests` |
 
-Pour l’instant : **remplacement direct** dans `ext/phpbbservices/digests` (même identifiant ACP `phpbbservices/digests`).
+Drop-in replacement for official Digests: same path and ACP identifier `phpbbservices/digests`.
 
-## Philosophie 3.4.0
+## 3.4.0 approach
 
-- **Pas de chaîne de migrations legacy** (MOD 3.0, releases 3.0.x–3.3.x supprimées).
-- **Une seule migration** : `release_3_4_0` — installation idempotente.
-- Compatible **base vide** ou **extension 3.3.x déjà en place** (colonnes `user_digest_*`, `phpbb_digests_subscribed_forums`, configs `phpbbservices_digests_*` — données existantes conservées).
-- **Hors périmètre 3.4.0** : import automatique depuis l’ancien MOD phpBB 3.0 (`digests_subscriptions`, `digests_subscribed_forums` sans préfixe). Les abonnés devront se réinscrire via l’UCP ; les tables MOD peuvent rester en base ou être supprimées manuellement plus tard.
+- **No legacy migration chain** (phpBB 3.0 MOD, releases 3.0.x–3.3.x removed).
+- **Single migration**: `release_3_4_0` — **idempotent** install.
+- **User preferences are preserved** when upgrading from Digests 3.3.x: subscriptions (`user_digest_type` and other `user_digest_*` columns), selected forums (`phpbb_digests_subscribed_forums`), and ACP settings (`phpbbservices_digests_*`) are **not** overwritten — only missing columns / tables / config keys are added.
+- Works on an **empty board** or with the **3.3.x extension already installed**.
+- **Out of scope for 3.4.0**: automatic import from the old phpBB 3.0 MOD (`digests_subscriptions`, `digests_subscribed_forums` without table prefix). Those subscribers must re-subscribe via the UCP; MOD tables may remain in the database or be removed manually later.
 
-## Prérequis
+## Requirements
 
-- phpBB **3.3.0** à **3.3.x** (testé visé : **3.3.17**)
-- PHP **7.4** à **8.x** (`ext-dom`, `ext-libxml`)
+- phpBB **3.3.0** to **3.3.x** (tested target: **3.3.17**)
+- PHP **7.4** to **8.x** (`ext-dom`, `ext-libxml`)
 
-## Schéma créé ou complété à l’activation
+## Schema created or completed on enable
 
-### Colonnes `phpbb_users` (22)
+### `phpbb_users` columns (22)
 
-Préférences d’abonnement par utilisateur — **les valeurs existantes sont conservées** si les colonnes sont déjà là.
+Per-user subscription preferences — **existing values are kept** if the columns are already present.
 
-`user_digest_type`, `user_digest_format`, `user_digest_send_hour_gmt`, `user_digest_popular`, etc. (voir `migrations/release_3_4_0.php`).
+`user_digest_type`, `user_digest_format`, `user_digest_send_hour_gmt`, `user_digest_popular`, etc. (see `migrations/release_3_4_0.php`).
 
 ### Tables
 
-| Table | Rôle |
-|-------|------|
-| `phpbb_digests_subscribed_forums` | Forums inclus par utilisateur |
-| `phpbb_digests_report` | Statistiques d’envoi (optionnel) |
-| `phpbb_digests_report_details` | Détail par utilisateur / envoi |
+| Table | Purpose |
+|-------|---------|
+| `phpbb_digests_subscribed_forums` | Forums included per user |
+| `phpbb_digests_report` | Send statistics (optional) |
+| `phpbb_digests_report_details` | Per-user / per-send detail |
 
 ### Config
 
-Clés `phpbbservices_digests_*` — **seules les clés manquantes** reçoivent une valeur par défaut ; les réglages ACP existants ne sont pas écrasés.
+`phpbbservices_digests_*` keys — **only missing keys** get a default; existing ACP settings are not overwritten.
 
-Marqueur de version : `phpbbservices_digests_version = 3.4.0`.
+Version marker: `phpbbservices_digests_version = 3.4.0`.
 
-## Données existantes — bloquant ou pas ?
+## Existing data — blocking or not?
 
-| Donnée | Bloquant pour activer ? | Notes |
-|--------|-------------------------|-------|
-| Colonnes `user_digest_*` déjà en place | **Non** | Complétion des colonnes manquantes seulement |
-| Lignes `phpbb_digests_subscribed_forums` | **Non** | Conservées ; orphelins (user supprimé) purgés à l’install |
-| Configs `phpbbservices_digests_*` | **Non** | Valeurs existantes gardées |
-| Abonnés (`user_digest_type` ≠ `NONE`) | **Non** | Conservés (extension 3.3.x déjà utilisée) |
-| Tables MOD legacy (`digests_subscriptions`, `digests_subscribed_forums` sans préfixe) | **Non** | **Non importées** en 3.4.0 — informatif seulement (audit J/K) |
-| Entrées `phpbb_migrations` legacy | **Oui, souvent** | Classes supprimées → nettoyer (voir SQL ci-dessous) |
-| Extension `phpbb_ext` état incohérent | **Parfois** | Désactiver / supprimer la ligne puis réactiver |
-| Anciennes configs `digests_*` (sans préfixe vendor) | **Non** | Obsolètes ; suppression optionnelle |
+| Data | Blocks enable? | Notes |
+|------|----------------|-------|
+| `user_digest_*` columns already present | **No** | Missing columns only are added |
+| Rows in `phpbb_digests_subscribed_forums` | **No** | Kept; orphans (deleted users) purged on install |
+| `phpbbservices_digests_*` config | **No** | Existing values kept |
+| Subscribers (`user_digest_type` ≠ `NONE`) | **No** | Kept (existing 3.3.x extension use) |
+| Legacy MOD tables (`digests_subscriptions`, `digests_subscribed_forums` without prefix) | **No** | **Not imported** in 3.4.0 — informational only |
+| Legacy `phpbb_migrations` entries | **Yes, often** | Removed classes → clean up (see SQL below) |
+| Inconsistent `phpbb_ext` state | **Sometimes** | Disable / delete the row, then re-enable |
+| Old `digests_*` config (no vendor prefix) | **No** | Obsolete; optional removal |
 
-### Profils d’installation reconnus
+### Recognised install profiles
 
-| Profil | Signaux | Comportement 3.4.0 |
-|--------|---------|-------------------|
-| **Neuve** | pas de colonnes / tables Digests | schéma + config par défaut |
-| **Extension 3.3.x** | abonnés dans `phpbb_users`, forums dans `phpbb_digests_subscribed_forums` | idempotent, données conservées |
-| **MOD 3.0 résiduel** | tables sans préfixe avec lignes, tous les users en `NONE` | schéma + config ; **pas d’import MOD** — réabonnement manuel |
+| Profile | Signals | 3.4.0 behaviour |
+|---------|---------|-----------------|
+| **Fresh** | no Digests columns / tables | schema + default config |
+| **Extension 3.3.x** | subscribers in `phpbb_users`, forums in `phpbb_digests_subscribed_forums` | idempotent, data kept |
+| **Residual 3.0 MOD** | unprefixed tables with rows, all users `NONE` | schema + config; **no MOD import** — manual re-subscribe |
 
-Exporte ton schéma + un échantillon des tables ci-dessus : on pourra valider avant prod.
+Export your schema and a sample of the tables above if you want to validate before production.
 
 ## Installation
 
-1. Copier ce dépôt dans `ext/phpbbservices/digests`
-2. Si ancienne tentative Digests : exécuter `docs/sql/cleanup_legacy_digests.sql` (après backup)
-3. ACP → Maintenance → Purger le cache
-4. ACP → Extensions → **Digests** → Activer
+1. Copy this repository into `ext/phpbbservices/digests`
+2. If a previous Digests attempt left the board inconsistent: run `docs/sql/cleanup_legacy_digests.sql` (after a backup)
+3. ACP → Maintenance → Purge the cache
+4. ACP → Extensions → **Digests** → Enable
 
-## Origine
+## Origin
 
 Mark D. Hamill (phpBBServices) — base **3.3.17** (2022-09-06).  
-Licence : GPL-2.0-only.
+License: GPL-2.0-only.
 
-## Cron système
+## System cron
 
-Recommandé : [FAQ phpBB — cron système](https://www.phpbb.com/customise/db/extension/digests_extension/faq/2716)
+Recommended: [phpBB FAQ — system cron](https://www.phpbb.com/customise/db/extension/digests_extension/faq/2716)
 
-## Traductions
+## Translations
 
-`language/fr/` inclus. Packs communautaires : voir liens dans l’historique phpBBServices / README upstream.
+`language/fr/` is included. Community packs: see phpBBServices history / upstream README links.
 
-## Soumission phpBB.com / EPV
+## phpBB.com / EPV submission
 
-- Identifiant Composer / chemin EPV : `phpbbservices/digests` — lancer EPV avec `--dir` sur le **parent** qui contient `phpbbservices/digests/` (pas sur le dossier `digests` seul).
-- Fin de ligne : **UNIX LF** (`.gitattributes` force `eol=lf` pour les sources textuelles).
-- **Ne pas** inclure `docs/sql/` dans le zip phpBB.com (dumps d’audit / schéma dev). Ces fichiers sont `export-ignore` ; un `git archive` les omet déjà. Zip manuel : exclure tout `docs/sql/`.
+- This 3.4.0 package **passed EPV**. Remaining notices are mainly **SQL-related warnings** (typical false positives on trusted table-name concatenation and `sql_in_set` fragments); queries use phpBB DB APIs with `(int)` casts and escaping where required.
+- Composer id / EPV path: `phpbbservices/digests` — run EPV with `--dir` on the **parent** that contains `phpbbservices/digests/` (not on the `digests` folder alone).
+- Line endings: **UNIX LF** (`.gitattributes` sets `eol=lf` for text sources).
+- **Do not** include `docs/sql/` in the phpBB.com zip (optional maintenance SQL). Those files are `export-ignore`; `git archive` already omits them. Manual zip: exclude all of `docs/sql/`.
