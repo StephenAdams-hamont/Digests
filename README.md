@@ -3,7 +3,7 @@
 This release is a **debugged** maintenance fork by BrassageAmateur of the **official** Digests extension by **phpbbservices** — it is **not** a rewrite.
 
 Based on phpBBServices Digests 3.3.17.  
-Version **3.4.0** for phpBB 3.3.x (target **3.3.17**), PHP 8.x — maintained by BrassageAmateur.com — Jean-Luc
+Version **3.4.1** for phpBB 3.3.x (target **3.3.17**), PHP 8.x — maintained by BrassageAmateur.com — Jean-Luc
 
 phpBB extension that emails daily, weekly, or monthly digests of posts to subscribers.
 
@@ -17,13 +17,18 @@ phpBB extension that emails daily, weekly, or monthly digests of posts to subscr
 
 Drop-in replacement for official Digests: same path and ACP identifier `phpbbservices/digests`.
 
-## 3.4.0 approach
+## Changes in 3.4.1
+
+- **UTF-8 in digest HTML** and **ACP report ORDER BY** hardening by **Ellias ([ECYaz](https://github.com/ECYaz))** (community Digests patch).
+- Version marker `release_3_4_1` only — no schema change. Keep `migrations/` free of old Digests 3.3.x migration files when deploying.
+
+## 3.4.x approach
 
 - **No legacy migration chain** (phpBB 3.0 MOD, releases 3.0.x–3.3.x removed).
-- **Single migration**: `release_3_4_0` — **idempotent** install.
+- **Install migration**: `release_3_4_0` — **idempotent**; patch marker `release_3_4_1`.
 - **User preferences are preserved** when upgrading from Digests 3.3.x: subscriptions (`user_digest_type` and other `user_digest_*` columns), selected forums (`phpbb_digests_subscribed_forums`), and ACP settings (`phpbbservices_digests_*`) are **not** overwritten — only missing columns / tables / config keys are added.
 - Works on an **empty board** or with the **3.3.x extension already installed**.
-- **Out of scope for 3.4.0**: automatic import from the old phpBB 3.0 MOD (`digests_subscriptions`, `digests_subscribed_forums` without table prefix). Those subscribers must re-subscribe via the UCP; MOD tables may remain in the database or be removed manually later.
+- **Out of scope for 3.4.x**: automatic import from the old phpBB 3.0 MOD (`digests_subscriptions`, `digests_subscribed_forums` without table prefix). Those subscribers must re-subscribe via the UCP; MOD tables may remain in the database or be removed manually later.
 
 ## Requirements
 
@@ -50,7 +55,7 @@ Per-user subscription preferences — **existing values are kept** if the column
 
 `phpbbservices_digests_*` keys — **only missing keys** get a default; existing ACP settings are not overwritten.
 
-Version marker: `phpbbservices_digests_version = 3.4.0`.
+Version marker: `phpbbservices_digests_version = 3.4.1`.
 
 ## Existing data — blocking or not?
 

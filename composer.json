@@ -3,8 +3,8 @@
     "type": "phpbb-extension",
     "description": "Sends daily, weekly or monthly digests of posts or bookmarked topics to subscribers via email. Maintained by BrassageAmateur.com (fork of phpbbservices Digests).",
     "homepage": "https://www.brassageamateur.com/",
-    "version": "3.4.0",
-    "time": "2026-06-01",
+    "version": "3.4.1",
+    "time": "2026-08-03",
     "license": "GPL-2.0-only",
     "authors": [
         {
@@ -17,6 +17,11 @@
             "name": "Jean-Luc (BrassageAmateur.com)",
             "homepage": "https://www.brassageamateur.com/",
             "role": "Maintainer"
+        },
+        {
+            "name": "Ellias (ECYaz)",
+            "homepage": "https://github.com/ECYaz",
+            "role": "Contributor"
         }
     ],
     "require": {

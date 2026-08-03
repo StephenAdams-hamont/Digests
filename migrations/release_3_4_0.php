@@ -21,7 +21,7 @@ class release_3_4_0 extends \phpbb\db\migration\migration
 	public function effectively_installed()
 	{
 		return $this->config->offsetExists('phpbbservices_digests_version')
-			&& $this->config['phpbbservices_digests_version'] === '3.4.0';
+			&& phpbb_version_compare($this->config['phpbbservices_digests_version'], '3.4.0', '>=');
 	}
 
 	static public function depends_on()
