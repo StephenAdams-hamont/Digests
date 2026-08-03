@@ -1,9 +1,9 @@
 # Digests
 
-This release is a **debugged** maintenance fork by BrassageAmateur of the **official** Digests extension by **phpbbservices** — it is **not** a rewrite.
+This release is a **debugged** maintenance fork by BrassageAmateur of the **official** Digests extension by **phpbbservices** — it is **not** a rewrite. It also includes community fixes by **Ellias ([ECYaz](https://github.com/ECYaz))** (UTF-8 digest HTML and ACP report `ORDER BY` hardening).
 
 Based on phpBBServices Digests 3.3.17.  
-Version **3.4.1** for phpBB 3.3.x (target **3.3.17**), PHP 8.x — maintained by BrassageAmateur.com — Jean-Luc
+Version **3.4.1** for phpBB 3.3.x (target **3.3.17**), PHP 8.x — maintained by BrassageAmateur.com — Jean-Luc, with contributions from Ellias (ECYaz)
 
 phpBB extension that emails daily, weekly, or monthly digests of posts to subscribers.
 
