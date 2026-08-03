@@ -1799,7 +1799,8 @@ class digests extends \phpbb\cron\task\base
 						if (count($tags) > 0)
 						{
 							$dom = new \DOMDocument();
-							$dom->loadHTML($post_text, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD); // Fix provided by whocarez
+							// Ellias (ECYaz): UTF-8 for libxml; do not utf8_decode() (PHP 8.2+ / mangled accents).
+							$dom->loadHTML('<?xml encoding="UTF-8">' . $post_text, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
 							$substitute = $dom->createElement('p', $this->language->lang('DIGESTS_TAG_REPLACED'));
 
 							foreach ($tags as $tag)
@@ -1812,7 +1813,7 @@ class digests extends \phpbb\cron\task\base
 								}
 							}
 
-							$post_text = utf8_decode($dom->saveHTML($dom->documentElement)); // Fix provided by whocarez
+							$post_text = $dom->saveHTML($dom->documentElement);
 						}
 					}
 
@@ -1821,7 +1822,8 @@ class digests extends \phpbb\cron\task\base
 					if ((bool) $this->config['phpbbservices_digests_foreign_urls'])
 					{
 						$dom = new \DOMDocument();
-						$dom->loadHTML($post_text, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD); // Fix provided by whocarez
+						// Ellias (ECYaz): UTF-8 for libxml; do not utf8_decode() (PHP 8.2+ / mangled accents).
+						$dom->loadHTML('<?xml encoding="UTF-8">' . $post_text, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
 
 						$anchors = $dom->getElementsByTagName('a');
 
@@ -1835,7 +1837,7 @@ class digests extends \phpbb\cron\task\base
 								$item->parentNode->replaceChild($substitute, $item);	// Replace anchor tag with foreign link removed notice.
 							}
 						}
-						$post_text = utf8_decode($dom->saveHTML($dom->documentElement));
+						$post_text = $dom->saveHTML($dom->documentElement);
 					}
 
 				}

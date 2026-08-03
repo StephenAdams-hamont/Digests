@@ -1010,11 +1010,17 @@ class acp_controller
 				$this->db->sql_freeresult($result);
 
 				// Determine the order by
-				$sort_field = $this->request->variable('sort_field','date_hour_sent_utc');
-				$sort_dir = $this->request->variable('sort','DESC');
+				// Ellias (ECYaz): allow-list sort_field / ASC|DESC; use sql_query_limit (no LIMIT in ORDER BY).
+				$sortable_fields = ['digests_report_id', 'date_hour_sent_utc', 'started', 'ended', 'mailed', 'skipped', 'execution_time_secs', 'memory_used_mb', 'cron_type'];
+				$sort_field = $this->request->variable('sort_field', 'date_hour_sent_utc');
+				if (!in_array($sort_field, $sortable_fields, true))
+				{
+					$sort_field = 'date_hour_sent_utc';
+				}
+				$sort_dir = (strtoupper($this->request->variable('sort', 'DESC')) === 'ASC') ? 'ASC' : 'DESC';
 
 				// If not ordering by date_hour_sent_utc, make a second column order on this column
-				$more_sorts = ($sort_field != 'date_hour_sent_utc') ? ', date_hour_sent_utc ' . $sort_dir : '';
+				$more_sorts = ($sort_field !== 'date_hour_sent_utc') ? ', date_hour_sent_utc ' . $sort_dir : '';
 
 				// Create pagination logic
 				$start = $this->request->variable('start', 0);
@@ -1027,10 +1033,10 @@ class acp_controller
 					'FROM'	=> [
 						$this->report_table => 'r',
 					],
-					'ORDER_BY' => "{$sort_field} {$sort_dir}{$more_sorts} LIMIT {$start},{$this->config['phpbbservices_digests_rows_per_page']}"
+					'ORDER_BY' => $sort_field . ' ' . $sort_dir . $more_sorts,
 				];
 				$sql = $this->db->sql_build_query('SELECT', $sql_array);
-				$result = $this->db->sql_query($sql);
+				$result = $this->db->sql_query_limit($sql, (int) $this->config['phpbbservices_digests_rows_per_page'], (int) $start);
 				$rowset = $this->db->sql_fetchrowset($result);
 
 				foreach ($rowset as $row)
