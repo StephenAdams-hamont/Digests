@@ -1,7 +1,7 @@
 {
     "name": "phpbbservices/digests",
     "type": "phpbb-extension",
-    "description": "Sends daily, weekly or monthly digests of posts or bookmarked topics to subscribers via email. BrassageAmateur.com fork (3.4.x).",
+    "description": "Sends daily, weekly or monthly digests of posts or bookmarked topics to subscribers via email. Maintained by BrassageAmateur.com (fork of phpbbservices Digests).",
     "homepage": "https://www.brassageamateur.com/",
     "version": "3.4.0",
     "time": "2026-06-01",
@@ -11,10 +11,10 @@
             "name": "Mark D. Hamill",
             "email": "mark@phpbbservices.com",
             "homepage": "https://www.phpbbservices.com/",
-            "role": "Developer"
+            "role": "Original Author"
         },
         {
-            "name": "Jean-Luc",
+            "name": "Jean-Luc (BrassageAmateur.com)",
             "email": "jean-luc@brassageamateur.com",
             "homepage": "https://www.brassageamateur.com/",
             "role": "Maintainer"
