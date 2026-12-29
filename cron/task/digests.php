@@ -399,15 +399,11 @@ class digests extends \phpbb\cron\task\base
 		// if used it must be as a result of a manual run of the mailer.
 		if (($this->run_mode == constants::DIGESTS_RUN_MANUAL) && (trim($this->config['phpbbservices_digests_test_date_hour'])) !== '')
 		{
-			$this->time = mktime(substr($this->config['phpbbservices_digests_test_date_hour'], 11,2),
-				substr($this->config['phpbbservices_digests_test_date_hour'],14,2),
-				substr($this->config['phpbbservices_digests_test_date_hour'],17,2),
-				substr($this->config['phpbbservices_digests_test_date_hour'],5,2),
-				substr($this->config['phpbbservices_digests_test_date_hour'],8,2),
-				substr($this->config['phpbbservices_digests_test_date_hour'],0,4));
-			// To determine UTC in manual mode, we need to use the administrator's timezone and offset from it.
-			$hour_offset = $this->helper->make_tz_offset ($this->user->data['user_timezone']);
-			$utc_time = $this->time - (int) ($hour_offset * 60 * 60);	// Convert server time (or requested run date) into UTC
+			// Use one UTC Unix timestamp for both the requested hour and the post selection window.
+			$this->time = $this->helper->get_manual_run_timestamp(
+				$this->config['phpbbservices_digests_test_date_hour'],
+				$this->user->data['user_timezone']);
+			$utc_time = $this->time;
 		}
 		else
 		{

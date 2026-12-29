@@ -102,6 +102,18 @@ class common
 		return ($show_sign && $timeOffset >= 0) ? '+' . $timeOffset : $timeOffset;
 	}
 
+	/**
+	 * Interpret a manual mailer date in the administrator's timezone.
+	 * Post timestamps and subscriber scheduling both use Unix timestamps.
+	 */
+	public function get_manual_run_timestamp($date, $timezone)
+	{
+		$timezone = $this->validate_date($timezone) ? $timezone : 'UTC';
+		$requested_time = new \DateTimeImmutable($date, new \DateTimeZone($timezone));
+
+		return $requested_time->getTimestamp();
+	}
+
 	public function validate_date($date)
 	{
 		// This functions checks to see if a date format (like America/New_York) is valid. If not, it returns false.
