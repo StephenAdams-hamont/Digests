@@ -114,6 +114,26 @@ class common
 		return $requested_time->getTimestamp();
 	}
 
+	/**
+	 * Format an unmodified Unix timestamp in the digest recipient's timezone.
+	 * phpBB's format_date() applies the timezone itself.
+	 */
+	public function format_recipient_date($timestamp, $timezone, $dateformat)
+	{
+		$timezone = $this->validate_date($timezone) ? $timezone : $this->config['board_timezone'];
+		$saved_timezone = $this->user->timezone;
+
+		try
+		{
+			$this->user->timezone = new \DateTimeZone($timezone);
+			return $this->user->format_date((int) $timestamp, $dateformat);
+		}
+		finally
+		{
+			$this->user->timezone = $saved_timezone;
+		}
+	}
+
 	public function validate_date($date)
 	{
 		// This functions checks to see if a date format (like America/New_York) is valid. If not, it returns false.

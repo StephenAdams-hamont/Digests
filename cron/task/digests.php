@@ -786,8 +786,6 @@ class digests extends \phpbb\cron\task\base
 					$this->max_posts = (int) $row['user_digest_max_posts'];
 				}
 
-				$recipient_time = $utc_time + (float) ($this->helper->make_tz_offset($row['user_timezone']) * 60 * 60);
-
 				// Identify the language translator, if one exists and they choose to identify him/herself
 				if (trim($this->language->lang('DIGESTS_TRANSLATOR_NAME') == ''))
 				{
@@ -799,12 +797,8 @@ class digests extends \phpbb\cron\task\base
 					$translator .= ($this->language->lang('DIGESTS_TRANSLATOR_CONTACT') == '') ? $this->language->lang('DIGESTS_TRANSLATOR_NAME') : '<a href="' . $this->language->lang('DIGESTS_TRANSLATOR_CONTACT') . '" class="postlink">' . $this->language->lang('DIGESTS_TRANSLATOR_NAME') . '</a>';
 				}
 
-				// When running a phpBB cron as "Anonymous", the timezone object may not exist or get destroyed. Recreate it if needed so format_date() will work.
-				if (!is_object($this->user->timezone))
-				{
-					$this->create_timezone_object($row['user_timezone'], $row['user_dateformat']);
-				}
-				$publish_date = $this->language->lang('DIGESTS_PUBLISH_DATE', $row['username'], $this->user->format_date($recipient_time, $row['user_dateformat']));
+				$publish_date = $this->language->lang('DIGESTS_PUBLISH_DATE', $row['username'],
+					$this->helper->format_recipient_date($utc_time, $row['user_timezone'], $row['user_dateformat']));
 
 				// Get the values to appear in the salutation for this subscriber, which is typically the username
 				if (is_array($this->salutation_fields))
@@ -1258,17 +1252,7 @@ class digests extends \phpbb\cron\task\base
 				// in these cases is probably a lost cause due to the complexity to be addressed due to various styling issues.
 				$pm_row['message_text'] = preg_replace('#\[attachment=.*?\].*?\[/attachment:.*?]#', '', censor_text($pm_row['message_text']));
 	
-				// Now adjust message time to digest recipient's local time
-				$pm_time_offset = ((float) $this->helper->make_tz_offset($user_row['user_timezone']) - (int) $this->server_timezone) * 60 * 60;
-				$recipient_time = $pm_row['message_time'] + $pm_time_offset;
-
-				// When running a phpBB cron as "Anonymous", the timezone object may not exist or get destroyed. Recreate it if needed so format_date() will work.
-				if (!is_object($this->user->timezone))
-				{
-					$this->create_timezone_object($user_row['user_timezone'], $user_row['user_dateformat']);
-				}
-
-				$message_datetime = $this->user->format_date($recipient_time, $user_row['user_dateformat']);
+				$message_datetime = $this->helper->format_recipient_date($pm_row['message_time'], $user_row['user_timezone'], $user_row['user_dateformat']);
 
 				// Add to table of contents array
 				$this->toc['pms'][$this->toc_pm_count]['message_id'] = html_entity_decode($pm_row['msg_id']);
@@ -1697,16 +1681,7 @@ class digests extends \phpbb\cron\task\base
 				// in these cases is probably a lost cause due to the complexity to be addressed due to various styling issues.
 				$post_text = preg_replace('#\[attachment=.*?\].*?\[/attachment:.*?]#', '', $post_row['post_text']);
 		
-				// Now adjust post time to digest recipient's local time
-				$post_time_offset = ((float) $this->helper->make_tz_offset($user_row['user_timezone']) - (int) $this->server_timezone) * 60 * 60;
-				$recipient_time = $post_row['post_time'] + $post_time_offset;
-
-				// When running a phpBB cron as "Anonymous", the timezone object may not exist or get destroyed. Recreate it if needed so format_date() will work.
-				if (!is_object($this->user->timezone))
-				{
-					$this->create_timezone_object($user_row['user_timezone'], $user_row['user_dateformat']);
-				}
-				$post_datetime = $this->user->format_date($recipient_time, $user_row['user_dateformat']);
+				$post_datetime = $this->helper->format_recipient_date($post_row['post_time'], $user_row['user_timezone'], $user_row['user_dateformat']);
 
 				// Add to table of contents array
 				$this->toc['posts'][$this->posts_in_digest]['post_id'] = html_entity_decode($post_row['post_id']);
@@ -2063,29 +2038,6 @@ class digests extends \phpbb\cron\task\base
 		// Returns a UNIX timestamp that represents the time at the top of the hour for the timestamp
 		$date_info = getdate($unix_timestamp);
 		return mktime($date_info['hours'], 0, 0, $date_info['mon'], $date_info['mday'], $date_info['year']);
-
-	}
-
-	private function create_timezone_object($user_timezone, $user_dateformat)
-	{
-
-		// When the run function is run as a cron, it's possible the $user->timezone object won't exist. This will
-		// create the object in memory, principally so that dates can be formatted in the user's language.
-		if ($this->helper->validate_date($user_timezone))
-		{
-			$timezone = $user_timezone;
-			$this->user->data['user_timezone'] = $user_timezone;
-			$this->user->data['user_dateformat'] = $user_dateformat;
-		}
-		else
-		{
-			// User's timezone is not valid, so default to board timezone
-			$timezone = $this->config['board_timezone'];
-			$this->user->data['user_timezone'] = $this->config['board_timezone'];
-			$this->user->data['user_dateformat'] = $this->config['default_dateformat'];
-		}
-		$this->user->timezone = new \DateTimeZone($timezone);
-		return true;
 
 	}
 
