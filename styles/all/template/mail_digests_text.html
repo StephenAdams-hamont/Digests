@@ -31,6 +31,7 @@ ____________________________________________________________
 {{ lang('DIGESTS_REPLY') }}{{ lang('COLON') }} {{ post.SUBJECT }}
 {% endif %}
 {{ lang('DIGESTS_BY') }}{{ lang('COLON') }} {{ post.FROM }} {{ lang('DIGESTS_ON') }} {{ post.DATE }}
+{{ post.POST_URL }}
 {% if S_SHOW_POST_TEXT %}{{ post.CONTENT }}{% endif %}
 
 {% endfor %}
